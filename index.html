@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #ffe6e9;
+    }
+    .card {
+      text-align: center;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      position: relative;
+      max-width: 90%;
+    }
+    h1 {
+      margin-bottom: 24px;
+      color: #e63950;
+    }
+    .buttons {
+      margin-top: 16px;
+      position: relative;
+      height: 80px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    #yesBtn {
+      background-color: #e63950;
+      color: white;
+    }
+    #noBtn {
+      background-color: #ccc;
+      position: absolute;
+      transition: transform 0.2s ease; /* smooth slide */ [web:40]
+      touch-action: none;
+    }
+    #gifContainer {
+      margin-top: 20px;
+      display: none;
+    }
+    #gifContainer img {
+      max-width: 250px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div id="gifContainer">
+      <p>Yay! You said Yes! 🥰</p>
+      <img src="YOUR_GIF_URL_HERE" alt="Cute GIF">
+    </div>
+
+    <audio id="loveSong">
+      <source src="YOUR_MUSIC_URL_HERE" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const gifContainer = document.getElementById('gifContainer');
+    const loveSong = document.getElementById('loveSong');
+    const buttonsWrapper = document.querySelector('.buttons');
+
+    // initial position
+    let currentX = 120;
+    let currentY = 10;
+    noBtn.style.left = currentX + 'px';
+    noBtn.style.top = currentY + 'px';
+
+    function moveNoButton() {
+      const rect = buttonsWrapper.getBoundingClientRect();
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = rect.width - btnWidth;
+      const maxY = rect.height - btnHeight;
+
+      // choose a new random position inside the buttons area
+      const randomX = Math.max(0, Math.min(maxX, Math.random() * maxX));
+      const randomY = Math.max(0, Math.min(maxY, Math.random() * maxY));
+
+      currentX = randomX;
+      currentY = randomY;
+
+      noBtn.style.left = currentX + 'px';
+      noBtn.style.top = currentY + 'px';
+    }
+
+    // Desktop: run away on hover
+    noBtn.addEventListener('mouseover', moveNoButton);
+
+    // Mobile: run away on touch or tap
+    noBtn.addEventListener('touchstart', function (e) {
+      e.preventDefault(); // stop the actual tap/click
+      moveNoButton();
+    }, { passive: false });
+
+    noBtn.addEventListener('click', function (e) {
+      // in case a click still fires on some devices
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      gifContainer.style.display = 'block';
+      loveSong.play().catch(() => {});
+      alert('Yay! You are now officially my Valentine! ❤️');
+    });
+  </script>
+</body>
+</html>
